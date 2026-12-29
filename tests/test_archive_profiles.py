@@ -24,7 +24,7 @@ from maa_analyzer.features.maa.archive_index import build_archive_info
 class MaaFwAppArchiveTests(unittest.TestCase):
     def test_known_mode_accepts_numbered_copy_names(self):
         project = ProjectConfig(archive_match_mode="known")
-        for suffix in ("", "(1)", "(2)", "-part01"):
+        for suffix in ("", "(1)", " (1)", "(2)", " (10)", "-part01"):
             name = f"maafw_logs_20261022_195657{suffix}.zip"
             with self.subTest(name=name):
                 self.assertEqual(detect_ui_from_file_name(name), UI_MAAFWAPP)
